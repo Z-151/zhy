@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>我的生活助手 | 太原理工大学</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- 自定义样式 -->
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body class="min-h-screen">
+    <!-- 波浪背景 -->
+    <div class="wave-bg">
+        <div class="wave"></div>
+        <div class="wave"></div>
+        <div class="wave"></div>
+    </div>
+
+    <!-- 浮动圆圈 -->
+    <div class="floating-circles" id="circles"></div>
+
+    <!-- 顶部导航栏 -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-lg shadow-lg">
+        <div class="max-w-6xl mx-auto px-4 py-3">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <span class="text-2xl emoji-float">🌈</span>
+                    <span class="font-bold text-gray-800 text-lg">我的生活助手</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <a href="https://www.tyut.edu.cn" target="_blank" 
+                       class="flex items-center gap-1 bg-gradient-to-r from-blue-500 to-blue-600 text-white px-3 py-1.5 rounded-full text-xs font-medium hover:shadow-lg transition-all">
+                        <span>🏫</span>
+                        <span class="hidden sm:inline">太原理工大学</span>
+                        <span class="sm:hidden">TYUT</span>
+                    </a>
+                    <a href="https://www.bilibili.com" target="_blank" 
+                       class="flex items-center gap-1 btn-bilibili text-white px-3 py-1.5 rounded-full text-xs font-medium">
+                        <span>📺</span>
+                        <span class="hidden sm:inline">哔哩哔哩</span>
+                        <span class="sm:hidden">B站</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主要内容 -->
+    <div class="relative z-10 px-4 pt-20 pb-24">
+        <!-- 欢迎区域 -->
+        <header class="text-center mb-6 pt-4">
+            <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-2 drop-shadow-lg">
+                <span class="emoji-float inline-block">✨</span>
+                今天也要加油鸭
+                <span class="emoji-float inline-block" style="animation-delay: 0.5s;">✨</span>
+            </h1>
+            <p class="text-white/90 text-base sm:text-lg" id="greeting">早上好！新的一天开始啦~</p>
+            <div class="mt-2 text-white/70 text-sm" id="dateTime"></div>
+        </header>
+
+        <!-- 导航标签 -->
+        <div class="max-w-2xl mx-auto mb-6">
+            <div class="flex bg-white/30 backdrop-blur-md rounded-2xl p-1.5 gap-1">
+                <button onclick="switchTab('motivation')" class="nav-tab active flex-1 py-3 rounded-xl font-medium text-sm text-gray-700 flex items-center justify-center gap-2">
+                    <span>💪</span> 励志
+                </button>
+                <button onclick="switchTab('tasks')" class="nav-tab flex-1 py-3 rounded-xl font-medium text-sm text-gray-700 flex items-center justify-center gap-2">
+                    <span>📝</span> 任务
+                </button>
+                <button onclick="switchTab('entertainment')" class="nav-tab flex-1 py-3 rounded-xl font-medium text-sm text-gray-700 flex items-center justify-center gap-2">
+                    <span>🎮</span> 娱乐
+                </button>
+            </div>
+        </div>
+
+        <!-- 励志模块 -->
+        <div id="motivation-tab" class="tab-content active">
+            <!-- 名言卡片 -->
+            <section class="max-w-2xl mx-auto mb-6">
+                <div class="card p-6 sm:p-8">
+                    <div class="quote-card rounded-2xl p-6 mb-6">
+                        <div class="text-4xl text-purple-400 mb-3">"</div>
+                        <p id="quote" class="text-lg sm:text-xl text-gray-700 leading-relaxed mb-4">
+                            成功不是终点，失败也不是终结。唯有继续前行的勇气，才是最重要的。
+                        </p>
+                        <p id="author" class="text-right text-purple-500 font-medium">—— 温斯顿·丘吉尔</p>
+                    </div>
+                    <div class="flex justify-center">
+                        <button onclick="nextQuote()" class="btn-gradient text-white px-8 py-3 rounded-full font-bold text-sm flex items-center gap-2">
+                            <span>🔄</span> 换一句名言
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 今日进度 -->
+            <section class="max-w-2xl mx-auto mb-6">
+                <div class="card p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="font-bold text-gray-800 flex items-center gap-2">
+                            <span class="text-2xl">📊</span> 今日完成度
+                        </h2>
+                        <span id="progressPercent" class="text-2xl font-bold text-purple-500">0%</span>
+                    </div>
+                    <div class="h-4 bg-gray-100 rounded-full overflow-hidden">
+                        <div id="progressBar" class="progress-bar h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                    <p class="text-gray-500 text-sm mt-3">完成任务，解锁成就！💎</p>
+                </div>
+            </section>
+
+            <!-- 励志格言墙 -->
+            <section class="max-w-2xl mx-auto">
+                <h2 class="text-white font-bold text-xl mb-4 flex items-center gap-2">
+                    <span>💫</span> 每日金句
+                </h2>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="card p-4 text-center hover:scale-105 transition-transform cursor-pointer">
+                        <div class="text-3xl mb-2">🚀</div>
+                        <p class="text-gray-700 text-sm font-medium">千里之行<br/>始于足下</p>
+                    </div>
+                    <div class="card p-4 text-center hover:scale-105 transition-transform cursor-pointer">
+                        <div class="text-3xl mb-2">💎</div>
+                        <p class="text-gray-700 text-sm font-medium">天道酬勤<br/>厚德载物</p>
+                    </div>
+                    <div class="card p-4 text-center hover:scale-105 transition-transform cursor-pointer">
+                        <div class="text-3xl mb-2">🌟</div>
+                        <p class="text-gray-700 text-sm font-medium">求实创新<br/>艰苦奋斗</p>
+                    </div>
+                    <div class="card p-4 text-center hover:scale-105 transition-transform cursor-pointer">
+                        <div class="text-3xl mb-2">🔥</div>
+                        <p class="text-gray-700 text-sm font-medium">今日事<br/>今日毕</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- 任务模块 -->
+        <div id="tasks-tab" class="tab-content">
+            <div class="max-w-2xl mx-auto space-y-6">
+                <!-- 今日事项 -->
+                <section class="card p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="font-bold text-gray-800 flex items-center gap-2">
+                            <span class="text-2xl">☀️</span> 今日事项
+                        </h2>
+                        <span id="todayCount" class="text-sm text-gray-500 bg-gray-100 px-3 py-1 rounded-full">0 项</span>
+                    </div>
+                    
+                    <div class="flex gap-2 mb-4">
+                        <input type="text" id="todayInput" placeholder="添加今天要做的事..." 
+                               class="input-modern flex-1 px-4 py-3 rounded-xl text-sm text-gray-700"
+                               onkeypress="if(event.key==='Enter') addTask('today')">
+                        <button onclick="addTask('today')" 
+                                class="btn-gradient text-white px-5 py-3 rounded-xl font-bold text-lg">
+                            +
+                        </button>
+                    </div>
+
+                    <div id="todayTasks" class="space-y-3 max-h-72 overflow-y-auto">
+                        <div class="text-center text-gray-400 py-8">
+                            <div class="text-4xl mb-2">📋</div>
+                            <p class="text-sm">今天还没有安排任务哦~</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 明日计划 -->
+                <section class="card p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="font-bold text-gray-800 flex items-center gap-2">
+                            <span class="text-2xl">🌙</span> 明日计划
+                        </h2>
+                        <span id="tomorrowCount" class="text-sm text-gray-500 bg-gray-100 px-3 py-1 rounded-full">0 项</span>
+                    </div>
+                    
+                    <div class="flex gap-2 mb-4">
+                        <input type="text" id="tomorrowInput" placeholder="规划明天要做的事..." 
+                               class="input-modern flex-1 px-4 py-3 rounded-xl text-sm text-gray-700"
+                               onkeypress="if(event.key==='Enter') addTask('tomorrow')">
+                        <button onclick="addTask('tomorrow')" 
+                                class="bg-gradient-to-r from-indigo-500 to-purple-500 text-white px-5 py-3 rounded-xl font-bold text-lg hover:shadow-lg transition-all">
+                            +
+                        </button>
+                    </div>
+
+                    <div id="tomorrowTasks" class="space-y-3 max-h-72 overflow-y-auto">
+                        <div class="text-center text-gray-400 py-8">
+                            <div class="text-4xl mb-2">🌅</div>
+                            <p class="text-sm">规划明天，让生活更有条理~</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <!-- 娱乐模块 -->
+        <div id="entertainment-tab" class="tab-content">
+            <div class="max-w-2xl mx-auto">
+                <!-- B站入口 -->
+                <section class="card p-6 mb-6">
+                    <div class="text-center">
+                        <div class="w-20 h-20 mx-auto mb-4 bg-gradient-to-br from-pink-400 to-pink-500 rounded-2xl flex items-center justify-center shadow-lg">
+                            <span class="text-4xl">📺</span>
+                        </div>
+                        <h2 class="text-xl font-bold text-gray-800 mb-2">哔哩哔哩</h2>
+                        <p class="text-gray-500 text-sm mb-4">学习累了？来B站放松一下吧~</p>
+                        <a href="https://www.bilibili.com" target="_blank" 
+                           class="btn-bilibili inline-flex items-center gap-2 text-white px-8 py-3 rounded-full font-bold">
+                            <span>🎬</span> 进入B站
+                        </a>
+                    </div>
+                </section>
+
+                <!-- 快捷分类 -->
+                <h3 class="text-white font-bold text-lg mb-4 flex items-center gap-2">
+                    <span>🎯</span> 快捷入口
+                </h3>
+                <div class="grid grid-cols-2 gap-4 mb-6">
+                    <a href="https://www.bilibili.com/v/knowledge" target="_blank" 
+                       class="entertainment-card card p-4 flex items-center gap-3 cursor-pointer">
+                        <div class="w-12 h-12 bg-gradient-to-br from-blue-400 to-blue-500 rounded-xl flex items-center justify-center flex-shrink-0">
+                            <span class="text-2xl">📚</span>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-800">知识区</h4>
+                            <p class="text-xs text-gray-500">学习新知识</p>
+                        </div>
+                    </a>
+                    <a href="https://www.bilibili.com/v/tech" target="_blank" 
+                       class="entertainment-card card p-4 flex items-center gap-3 cursor-pointer">
+                        <div class="w-12 h-12 bg-gradient-to-br from-green-400 to-green-500 rounded-xl flex items-center justify-center flex-shrink-0">
+                            <span class="text-2xl">💻</span>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-800">科技区</h4>
+                            <p class="text-xs text-gray-500">探索科技</p>
+                        </div>
+                    </a>
+                    <a href="https://www.bilibili.com/v/life" target="_blank" 
+                       class="entertainment-card card p-4 flex items-center gap-3 cursor-pointer">
+                        <div class="w-12 h-12 bg-gradient-to-br from-orange-400 to-orange-500 rounded-xl flex items-center justify-center flex-shrink-0">
+                            <span class="text-2xl">🌻</span>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-800">生活区</h4>
+                            <p class="text-xs text-gray-500">生活日常</p>
+                        </div>
+                    </a>
+                    <a href="https://www.bilibili.com/v/music" target="_blank" 
+                       class="entertainment-card card p-4 flex items-center gap-3 cursor-pointer">
+                        <div class="w-12 h-12 bg-gradient-to-br from-purple-400 to-purple-500 rounded-xl flex items-center justify-center flex-shrink-0">
+                            <span class="text-2xl">🎵</span>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-800">音乐区</h4>
+                            <p class="text-xs text-gray-500">听听音乐</p>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- 推荐内容 -->
+                <h3 class="text-white font-bold text-lg mb-4 flex items-center gap-2">
+                    <span>⭐</span> 学习推荐
+                </h3>
+                <div class="space-y-4">
+                    <a href="https://www.bilibili.com/video/BV1wy4y1D7JT" target="_blank" 
+                       class="entertainment-card card p-4 flex items-center gap-4 cursor-pointer">
+                        <div class="w-16 h-16 bg-gradient-to-br from-red-400 to-pink-500 rounded-xl flex items-center justify-center flex-shrink-0">
+                            <span class="text-3xl">🎓</span>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <h4 class="font-bold text-gray-800 truncate">大学生必看学习方法</h4>
+                            <p class="text-xs text-gray-500 mt-1">提高学习效率的秘诀</p>
+                        </div>
+                        <span class="text-pink-500 text-xl">→</span>
+                    </a>
+                    <a href="https://www.bilibili.com/video/BV1XJ411n7tU" target="_blank" 
+                       class="entertainment-card card p-4 flex items-center gap-4 cursor-pointer">
+                        <div class="w-16 h-16 bg-gradient-to-br from-cyan-400 to-blue-500 rounded-xl flex items-center justify-center flex-shrink-0">
+                            <span class="text-3xl">💡</span>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <h4 class="font-bold text-gray-800 truncate">时间管理技巧</h4>
+                            <p class="text-xs text-gray-500 mt-1">让每一天都更有价值</p>
+                        </div>
+                        <span class="text-blue-500 text-xl">→</span>
+                    </a>
+                    <a href="https://www.bilibili.com/video/BV1ob411r7bY" target="_blank" 
+                       class="entertainment-card card p-4 flex items-center gap-4 cursor-pointer">
+                        <div class="w-16 h-16 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-xl flex items-center justify-center flex-shrink-0">
+                            <span class="text-3xl">🏃</span>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <h4 class="font-bold text-gray-800 truncate">自律改变人生</h4>
+                            <p class="text-xs text-gray-500 mt-1">励志视频合集</p>
+                        </div>
+                        <span class="text-orange-500 text-xl">→</span>
+                    </a>
+                </div>
+
+                <!-- 休闲放松 -->
+                <h3 class="text-white font-bold text-lg mb-4 mt-6 flex items-center gap-2">
+                    <span>🎮</span> 休闲放松
+                </h3>
+                <div class="grid grid-cols-3 gap-3">
+                    <a href="https://www.bilibili.com/v/game" target="_blank" 
+                       class="card p-4 text-center hover:scale-105 transition-transform">
+                        <div class="text-3xl mb-2">🎮</div>
+                        <p class="text-gray-700 text-xs font-medium">游戏</p>
+                    </a>
+                    <a href="https://www.bilibili.com/v/dance" target="_blank" 
+                       class="card p-4 text-center hover:scale-105 transition-transform">
+                        <div class="text-3xl mb-2">💃</div>
+                        <p class="text-gray-700 text-xs font-medium">舞蹈</p>
+                    </a>
+                    <a href="https://www.bilibili.com/v/food" target="_blank" 
+                       class="card p-4 text-center hover:scale-105 transition-transform">
+                        <div class="text-3xl mb-2">🍔</div>
+                        <p class="text-gray-700 text-xs font-medium">美食</p>
+                    </a>
+                    <a href="https://www.bilibili.com/v/animal" target="_blank" 
+                       class="card p-4 text-center hover:scale-105 transition-transform">
+                        <div class="text-3xl mb-2">🐱</div>
+                        <p class="text-gray-700 text-xs font-medium">萌宠</p>
+                    </a>
+                    <a href="https://www.bilibili.com/v/sports" target="_blank" 
+                       class="card p-4 text-center hover:scale-105 transition-transform">
+                        <div class="text-3xl mb-2">⚽</div>
+                        <p class="text-gray-700 text-xs font-medium">运动</p>
+                    </a>
+                    <a href="https://www.bilibili.com/v/fashion" target="_blank" 
+                       class="card p-4 text-center hover:scale-105 transition-transform">
+                        <div class="text-3xl mb-2">👗</div>
+                        <p class="text-gray-700 text-xs font-medium">时尚</p>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 页脚 -->
+        <footer class="text-center text-white/70 pt-8 mt-8">
+            <div class="flex justify-center gap-4 mb-4">
+                <a href="https://www.tyut.edu.cn" target="_blank" 
+                   class="bg-white/20 backdrop-blur-md px-4 py-2 rounded-full text-sm hover:bg-white/30 transition-all flex items-center gap-2">
+                    <span>🏫</span> 太原理工大学
+                </a>
+                <a href="https://www.bilibili.com" target="_blank" 
+                   class="bg-white/20 backdrop-blur-md px-4 py-2 rounded-full text-sm hover:bg-white/30 transition-all flex items-center gap-2">
+                    <span>📺</span> 哔哩哔哩
+                </a>
+            </div>
+            <p class="text-sm">Made with ❤️ | 每天进步一点点 🌈</p>
+        </footer>
+    </div>
+
+    <!-- 主脚本 -->
+    <script src="./js/main.js"></script>
+</body>
+</html>
